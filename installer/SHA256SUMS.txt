@@ -1,0 +1,9 @@
+a5c0364bddc2b2254a7d666b002c6c32425eb32636a0da9e48de31e68e328b03  com.jarvis.readsilo-v2(1.0.0)-release-linux-aarch64.AppImage
+b4355b77e2ee0c54219e0e93b5e72b1e56804d78c3863c843479a78e306dd0ad  com.jarvis.readsilo-v2(1.0.0)-release-linux-arm64.deb
+b640c1fc7b7a0a7f353a09068e2ac8e5ccc0f66383205a85978f3d8563cfbe84  com.jarvis.readsilo-v2(1.0.0)-release-linux-x64.deb
+28a04d1cc7fe7ed33fceb1c5bbe52d42de6353b93a47394ac4487dedb73bd2dc  com.jarvis.readsilo-v2(1.0.0)-release-linux-x86_64.AppImage
+c931855091c9703be1a48cfeb2a33ca9c96cba70b0210209a116fc5bc324db70  com.jarvis.readsilo-v2(1.0.0)-release-macos-arm64.dmg
+cd7ef1ad3a2e8649c91291ffe33be70095fcd1400d5543435bb241e1ebdd5a90  com.jarvis.readsilo-v2(1.0.0)-release-windows-arm64-portable.zip
+4ab76871f2aade4d4af0a229b75b3feb594454142b9a88f79c6381e726aa35db  com.jarvis.readsilo-v2(1.0.0)-release-windows-arm64.msi
+745e942999ba5e0ced60743a11b2146869c2d069d02994fde1c30d0497d5dab2  com.jarvis.readsilo-v2(1.0.0)-release-windows-x64-portable.zip
+13eb9ed5031cc8bc176fa135298b4afbd426f92978a5d3653cb5de3d89214238  com.jarvis.readsilo-v2(1.0.0)-release-windows-x64.msi
