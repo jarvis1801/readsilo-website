@@ -11,6 +11,7 @@
             --fg: #1C1B1F;
             --muted: #5F5E62;
             --accent: #1B6B52;
+            --on-accent: #FFFFFF;
             --accent-soft: rgba(27, 107, 82, 0.10);
             --card-bg: #F3F1EC;
             --border: rgba(28, 27, 31, 0.14);
@@ -23,6 +24,7 @@
                 --fg: #E3E3DF;
                 --muted: #A6ABA8;
                 --accent: #93D4BC;
+                --on-accent: #0B2019;
                 --accent-soft: rgba(147, 212, 188, 0.14);
                 --card-bg: #1A1D1B;
                 --border: rgba(255, 255, 255, 0.15);
@@ -32,6 +34,16 @@
 
         * {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
         }
 
         html, body {
@@ -91,7 +103,7 @@
 
         .doc-nav span.active {
             background-color: var(--accent);
-            color: var(--bg);
+            color: var(--on-accent, var(--bg));
         }
 
         .doc-nav a {
@@ -192,6 +204,12 @@
             overflow-wrap: anywhere;
         }
 
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
         code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.88em;
@@ -222,7 +240,7 @@
         </div>
         <h1>Terms &amp; Conditions</h1>
         <p class="meta">
-            Effective Date: November 23, 2026 &middot; Developer: Chris Chui &middot; Contact:
+            Effective Date: December 19, 2026 &middot; Developer: Chris Chui &middot; Contact:
             <a href="mailto:ccplayconsole@gmail.com">ccplayconsole@gmail.com</a>
         </p>
     </header>
@@ -241,21 +259,22 @@
                 <li><a href="#terms-1">1. Acceptance &amp; Eligibility</a></li>
                 <li><a href="#terms-2">2. Software License</a></li>
                 <li><a href="#terms-3">3. Free Plan &amp; ReadSilo Pro</a></li>
-                <li><a href="#terms-4">4. Your Content &amp; Backups</a></li>
-                <li><a href="#terms-5">5. Third-Party Sites &amp; Copyright</a></li>
-                <li><a href="#terms-6">6. Third-Party Services</a></li>
-                <li><a href="#terms-7">7. Language &amp; Translation Disclaimer</a></li>
-                <li><a href="#terms-8">8. Disclaimer of Warranties</a></li>
-                <li><a href="#terms-9">9. Limitation of Liability</a></li>
-                <li><a href="#terms-10">10. Updates &amp; Termination</a></li>
-                <li><a href="#terms-11">11. Governing Law &amp; Jurisdiction</a></li>
-                <li><a href="#terms-12">12. Contact Information</a></li>
+                <li><a href="#terms-4">4. Your Content, Backups &amp; Imported Assets</a></li>
+                <li><a href="#terms-5">5. Fonts, AI Voices &amp; OCR Models</a></li>
+                <li><a href="#terms-6">6. Third-Party Sites &amp; Copyright</a></li>
+                <li><a href="#terms-7">7. Third-Party Services</a></li>
+                <li><a href="#terms-8">8. Language &amp; AI Translation Disclaimer</a></li>
+                <li><a href="#terms-9">9. Disclaimer of Warranties</a></li>
+                <li><a href="#terms-10">10. Limitation of Liability</a></li>
+                <li><a href="#terms-11">11. Updates &amp; Termination</a></li>
+                <li><a href="#terms-12">12. Governing Law &amp; Jurisdiction</a></li>
+                <li><a href="#terms-13">13. Contact Information</a></li>
             </ul>
         </div>
 
         <h2 id="terms-1">1. Acceptance &amp; Eligibility</h2>
         <p>
-            ReadSilo is developed and published by <strong>Chris Chui</strong> ("Developer", "we", or "us"). By downloading, installing, or using ReadSilo on Android, Windows, or macOS, you confirm that you have the legal capacity to enter into these Terms (or have consent from a parent or legal guardian where required by law) and agree to be bound by them.
+            ReadSilo is developed and published by <strong>Chris Chui</strong> ("Developer", "we", or "us"). By downloading, installing, or using ReadSilo on Android, Windows, macOS, or Linux, you confirm that you have the legal capacity to enter into these Terms (or have consent from a parent or legal guardian where required by law) and agree to be bound by them.
         </p>
 
         <h2 id="terms-2">2. Software License</h2>
@@ -268,66 +287,75 @@
 
         <h2 id="terms-3">3. Free Plan &amp; ReadSilo Pro</h2>
         <ul>
-            <li><strong>Free Plan:</strong> ReadSilo provides core offline saving and reading features free of charge, subject to free-tier usage limits (currently up to 30 saved items across Unread and Archived and up to 10 highlights), along with CSV and Netscape HTML bookmark export and optional Google Drive AppData sync. Free-tier limits may be updated from time to time.</li>
-            <li><strong>ReadSilo Pro (One-Time Purchase):</strong> Upgrading to ReadSilo Pro unlocks unlimited saved items, unlimited highlights, full-text search, AMOLED theme, offline AI neural voice models, full <code>.zip</code> backup and Markdown export, and Desktop Companion access (with automatic cross-device Pro entitlement sync when using optional Google Drive AppData sync).</li>
-            <li><strong>Payments &amp; Refunds:</strong> Android purchases are processed through Google Play Billing and are governed by Google Play's terms and refund policies. Standalone Desktop web license keys (where offered) are processed via Polar or Lemon Squeezy and are subject to the merchant of record's checkout and refund terms.</li>
-            <li><strong>Desktop Companion Access:</strong> An active Android Pro purchase includes companion access on Windows and macOS via your connected Google Drive sync account or offline QR/PIN authorization (subject to a limit of 5 offline Desktop device authorizations per Android device). You may not resell, redistribute, or share offline unlock PINs, signed entitlements, or license keys outside your own personal devices.</li>
+            <li><strong>Free Plan:</strong> ReadSilo provides core offline saving and reading features free of charge, subject to free-tier usage limits (currently up to 50 saved items across Unread/Later and Archived and up to 30 highlights), along with RSS/Atom feeds and OPML import/export, CSV and Netscape HTML bookmark export, bundled and catalog reading fonts, System Native Text-to-Speech, LAN Direct Sync, and optional Google Drive AppData sync. Free-tier limits may be updated from time to time.</li>
+            <li><strong>ReadSilo Pro (One-Time Purchase):</strong> Upgrading to ReadSilo Pro unlocks unlimited saved items, unlimited highlights, full-text search, AMOLED theme, offline AI neural voice models (including custom <code>.zip</code> model import), full <code>.zip</code> backup/restore, Markdown export and Obsidian/Logseq incremental Vault auto-export, e-reader highlight imports, WebDAV sync (Nextcloud/NAS), and cross-platform companion access (with automatic Pro entitlement sync via optional Google Drive AppData sync or cross-platform license linking).</li>
+            <li><strong>Payments &amp; Refunds:</strong> Android purchases are processed through Google Play Billing and are governed by Google Play's terms and refund policies. Standalone web license keys (where offered) are processed via Polar or Lemon Squeezy and are subject to the merchant of record's checkout and refund terms.</li>
+            <li><strong>Cross-Platform Companion Access:</strong> An active Android Pro purchase includes companion access on Windows, macOS, and Linux via your connected Google Drive sync account or offline QR/PIN authorization (subject to a limit of 5 offline Desktop device authorizations per Android device). Standalone web license keys follow the activation slot limits of the issuing merchant/plan. You may not resell, redistribute, or share offline unlock PINs, signed entitlements, or license keys outside your own personal devices.</li>
             <li><strong>Revocation &amp; Verification:</strong> If a purchase or license key is refunded, charged back, or revoked, ReadSilo may automatically deactivate Pro features (including synced entitlement flags) on associated devices.</li>
         </ul>
 
-        <h2 id="terms-4">4. Your Content &amp; Backups</h2>
+        <h2 id="terms-4">4. Your Content, Backups &amp; Imported Assets</h2>
         <p>
-            You retain full ownership of all personal notes, highlights, tags, and collections you create in ReadSilo.
+            You retain full ownership of all personal notes, highlights, tags, saved views, and collections you create in ReadSilo.
         </p>
-        <p>
-            Because your library resides locally on your device (and optionally inside your personal Google Drive <code>appDataFolder</code>), <strong>you are solely responsible for maintaining backups</strong> of your data (such as creating local <code>.zip</code> backups or exports). We are not responsible for any loss of articles, notes, or highlights caused by device damage, uninstallation, operating system resets, or third-party cloud service interruptions.
-        </p>
+        <ul>
+            <li><strong>Backups:</strong> Because your library resides locally on your device (and optionally inside your personal Google Drive, WebDAV server, or local Vault folder), <strong>you are solely responsible for maintaining backups</strong> of your data. We are not responsible for any loss of articles, books, notes, or highlights caused by device damage, uninstallation, OS resets, or third-party cloud/NAS interruptions.</li>
+            <li><strong>No Responsibility for User-Imported Files &amp; Assets:</strong> ReadSilo allows you to import external files and assets from your device—including PDFs, EPUB eBooks, <code>.eml</code>/<code>.mbox</code> emails, <code>.opml</code> files, bookmarks, e-reader highlight databases/notes, <code>.zip</code> backups, custom AI TTS voice <code>.zip</code> packs, custom templates, or user-supplied fonts. <strong>ReadSilo acts strictly as a local client tool and does not review, verify, endorse, or assume any responsibility or liability for any files, content, fonts, or models that you import.</strong> You are solely responsible for verifying that you hold all required rights, permissions, and licenses (including any commercial-use rights) for everything you import, as well as any corrupted, unsafe, infringing, or incompatible files or parsing errors resulting from user-imported data.</li>
+        </ul>
 
-        <h2 id="terms-5">5. Third-Party Sites &amp; Copyright</h2>
+        <h2 id="terms-5">5. Fonts, AI Voices &amp; OCR Models</h2>
+        <ul>
+            <li><strong>Bundled &amp; Catalog Fonts (Free &amp; Commercial-Friendly Open Licenses):</strong> ReadSilo bundles five reading typefaces (<em>Literata</em>, <em>Newsreader</em>, <em>Atkinson Hyperlegible Next</em>, <em>Lexend</em>, and <em>JetBrains Mono</em>) and offers optional downloadable fonts in its built-in font catalog. These bundled and catalog-provided fonts are third-party open-source fonts licensed under their respective free open-source font licenses—primarily the <strong>SIL Open Font License 1.1 (<code>SIL OFL 1.1</code>)</strong>—which permit free personal and commercial use, reading, and embedding subject to the terms of each font's license (such as retaining copyright/OFL notices and not selling the font software standalone). ReadSilo does not claim ownership over these third-party fonts. If you use any external or custom font obtained outside ReadSilo's catalog, you are solely responsible for its licensing and commercial usage compliance.</li>
+            <li><strong>Offline AI Text-to-Speech (TTS):</strong> ReadSilo's optional neural read-aloud feature runs locally on your device via Sherpa-ONNX (Apache-2.0) and uses curated third-party voice models (such as Kokoro, KittenTTS, Supertonic, and VITS) distributed under their own open-source or open-responsible-AI licenses (such as Apache-2.0, MIT, CC0, CC-BY-4.0, or BigScience OpenRAIL-M), or local model packs imported by you. For models governed by OpenRAIL-M (such as Supertonic 3), you agree to comply with the BigScience OpenRAIL-M use-based restrictions—including not using the model for any unlawful purpose, to harm or exploit minors, to generate harmful disinformation, to harass, defame, or discriminate, to provide medical advice, or to impersonate another person's voice without consent. AI-synthesized speech is generated automatically by machine learning models and is provided <strong>"AS IS"</strong> without warranties regarding pronunciation accuracy, tone, or suitability.</li>
+            <li><strong>On-Device OCR:</strong> Optical Character Recognition (via Google ML Kit on Android and Tesseract with optional <code>tessdata_fast</code> packs on Desktop) processes images and PDFs locally on your device. Automated OCR output may misread characters, formatting, or numbers; you are responsible for verifying extracted text before relying on it.</li>
+        </ul>
+
+        <h2 id="terms-6">6. Third-Party Sites &amp; Copyright</h2>
         <p>ReadSilo acts strictly as a personal client tool operating at your instruction. You agree that:</p>
         <ul>
-            <li>You will use ReadSilo only in compliance with applicable copyright laws and the terms of service of the websites you choose to save.</li>
+            <li>You will use ReadSilo only in compliance with applicable copyright laws and the terms of service of the websites you choose to save or subscribe to.</li>
             <li>When using Interactive Capture to access member or subscription websites with your own credentials, you are accessing content solely for your personal offline reading and only where you already hold valid permission to view it.</li>
             <li>You will not use ReadSilo to republish, redistribute, commercially exploit, or perform automated bulk scraping of third-party copyrighted content.</li>
             <li>You will not reverse engineer, decompile, tamper with, or attempt to bypass cryptographic entitlement checks, license validation, or platform security controls except to the extent expressly permitted by mandatory law.</li>
-            <li>You are solely responsible for the URLs you save and for meeting any legal age requirements of third-party websites you choose to access. ReadSilo does not host or curate adult content, does not verify user age on behalf of third-party publishers, and does not automatically bypass publisher age gates or paywalls.</li>
+            <li>You are solely responsible for the URLs, feeds, and emails you save or import, and for meeting any legal age requirements of third-party websites you choose to access. ReadSilo does not host or curate adult content, does not verify user age on behalf of third-party publishers, and does not automatically bypass publisher age gates or paywalls.</li>
+            <li>ReadSilo does not download, rip, convert, cache for offline playback, or redistribute YouTube or third-party video or audio streams. Video links are saved strictly as bookmarks and played through the provider's official embedded player.</li>
         </ul>
 
-        <h2 id="terms-6">6. Third-Party Services</h2>
+        <h2 id="terms-7">7. Third-Party Services</h2>
         <p>
-            Certain optional or platform-level features rely on third-party services, including Google Play Billing, Google Play Services Code Scanner, Google Drive API (<code>appDataFolder</code>), Google Firebase (Android diagnostics and remote configuration), Polar or Lemon Squeezy (Desktop web license verification), YouTube oEmbed metadata services, and GitHub Releases (Desktop Chromium runtime and optional offline AI voice model downloads).
+            Certain optional or platform-level features rely on third-party services or user-configured servers, including Google Play Billing, Google Play Services Code Scanner, Google Drive API (<code>appDataFolder</code>), Google Firebase (Android diagnostics and remote configuration), Polar or Lemon Squeezy (web license verification), your own WebDAV or IMAP servers, YouTube and Bluesky public metadata/content endpoints, and GitHub Releases / GitHub Pages static distributions (Desktop Chromium runtime, extractor script updates, optional open-source font packs, optional offline AI voice models, and Desktop OCR language packs).
         </p>
         <p>
-            We do not control third-party services or external publishers, and we cannot guarantee that every web page, embedded video, anti-bot challenge, or third-party integration will remain compatible or accessible indefinitely.
-        </p>
-
-        <h2 id="terms-7">7. Language &amp; Translation Disclaimer</h2>
-        <p>
-            <strong>English is the primary and authoritative language</strong> of ReadSilo, this Privacy Policy, and these Terms &amp; Conditions. Localized interface languages (such as Traditional Chinese for Hong Kong and Taiwan) may include AI-assisted translations provided solely for user convenience and may contain inaccuracies or nuances that differ from the original English text. In the event of any ambiguity, conflict, or discrepancy between a translated version and the English version, the English version shall govern and prevail.
+            We do not control third-party services or external publishers, and we cannot guarantee that every web page, embedded video, anti-bot challenge, RSS feed, mail server, or third-party integration will remain compatible or accessible indefinitely.
         </p>
 
-        <h2 id="terms-8">8. Disclaimer of Warranties</h2>
+        <h2 id="terms-8">8. Language &amp; AI Translation Disclaimer</h2>
+        <p>
+            <strong>English is the primary, authoritative, and legally binding language</strong> of ReadSilo, the Privacy Policy, and these Terms &amp; Conditions. All non-English localized interfaces (such as Traditional Chinese for Hong Kong and Taiwan) and any translated UI labels, prompts, or informational summaries are generated or assisted using <strong>artificial intelligence (AI) / machine translation</strong> and are provided solely for user convenience. <strong>AI-assisted translations may contain errors, mistranslations, omissions, or nuances that differ from the original English meaning.</strong> We make no warranty as to the accuracy or reliability of any translated text and disclaim all liability for any misunderstanding or loss arising from reliance on translated text. In the event of any ambiguity, conflict, or discrepancy between any translated version and the English version, the English version shall govern and prevail.
+        </p>
+
+        <h2 id="terms-9">9. Disclaimer of Warranties</h2>
         <p>
             TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, READSILO IS PROVIDED ON AN <strong>"AS IS"</strong> AND <strong>"AS AVAILABLE"</strong> BASIS WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE APPLICATION WILL BE UNINTERRUPTED, ERROR-FREE, OR ABLE TO EXTRACT OR PRESERVE CONTENT FROM ALL THIRD-PARTY WEBSITES.
         </p>
 
-        <h2 id="terms-9">9. Limitation of Liability</h2>
+        <h2 id="terms-10">10. Limitation of Liability</h2>
         <p>
-            TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL CHRIS CHUI BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, PROFITS, GOODWILL, OR BUSINESS INTERRUPTION ARISING OUT OF OR RELATING TO YOUR USE OF OR INABILITY TO USE READSILO, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+            TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL CHRIS CHUI BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, PROFITS, GOODWILL, OR BUSINESS INTERRUPTION ARISING OUT OF OR RELATING TO YOUR USE OF OR INABILITY TO USE READSILO, USER-IMPORTED FILES OR MODELS, OR RELIANCE ON AI-GENERATED SPEECH, OCR, OR TRANSLATIONS, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
         </p>
         <p>
             TO THE EXTENT LIABILITY CANNOT BE LAWFULLY EXCLUDED, OUR TOTAL AGGREGATE LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATING TO READSILO SHALL NOT EXCEED THE TOTAL AMOUNT YOU ACTUALLY PAID FOR READSILO PRO IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM (OR HKD $100 IF YOU USE ONLY THE FREE PLAN). NOTHING IN THESE TERMS EXCLUDES OR LIMITS LIABILITY FOR DEATH OR PERSONAL INJURY CAUSED BY NEGLIGENCE, FRAUD, OR ANY LIABILITY THAT CANNOT BE EXCLUDED UNDER APPLICABLE LAW.
         </p>
 
-        <h2 id="terms-10">10. Updates &amp; Termination</h2>
+        <h2 id="terms-11">11. Updates &amp; Termination</h2>
         <p>
             We may release updates, modify features, or revise these Terms from time to time. Updated Terms take effect upon publication in the app or on our official legal page, and your continued use of ReadSilo after any update constitutes acceptance of the revised Terms.
         </p>
         <p>
-            You may terminate this agreement at any time by stopping use of ReadSilo, uninstalling it from your devices, and deleting any local or Google Drive sync data. Your rights under Section 2 terminate immediately if you materially breach these Terms.
+            You may terminate this agreement at any time by stopping use of ReadSilo, uninstalling it from your devices, and deleting any local, Google Drive, or WebDAV sync data. Your rights under Section 2 terminate immediately if you materially breach these Terms.
         </p>
 
-        <h2 id="terms-11">11. Governing Law &amp; Jurisdiction</h2>
+        <h2 id="terms-12">12. Governing Law &amp; Jurisdiction</h2>
         <p>
             These Terms &amp; Conditions and any dispute or claim arising out of or in connection with them or your use of ReadSilo shall be governed by and construed in accordance with the laws of the <strong>Hong Kong Special Administrative Region ("Hong Kong SAR")</strong>, without regard to conflict-of-law principles.
         </p>
@@ -335,7 +363,7 @@
             You and the Developer agree to submit to the non-exclusive jurisdiction of the courts of Hong Kong SAR, provided that nothing in these Terms limits mandatory consumer protection rights available to you under the laws of your country or region of residence.
         </p>
 
-        <h2 id="terms-12">12. Contact Information</h2>
+        <h2 id="terms-13">13. Contact Information</h2>
         <p>
             If you have any questions regarding these Terms &amp; Conditions or ReadSilo, please contact:<br />
             <strong>Developer:</strong> Chris Chui<br />

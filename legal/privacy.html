@@ -11,6 +11,7 @@
             --fg: #1C1B1F;
             --muted: #5F5E62;
             --accent: #1B6B52;
+            --on-accent: #FFFFFF;
             --accent-soft: rgba(27, 107, 82, 0.10);
             --card-bg: #F3F1EC;
             --border: rgba(28, 27, 31, 0.14);
@@ -23,6 +24,7 @@
                 --fg: #E3E3DF;
                 --muted: #A6ABA8;
                 --accent: #93D4BC;
+                --on-accent: #0B2019;
                 --accent-soft: rgba(147, 212, 188, 0.14);
                 --card-bg: #1A1D1B;
                 --border: rgba(255, 255, 255, 0.15);
@@ -32,6 +34,16 @@
 
         * {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
         }
 
         html, body {
@@ -91,7 +103,7 @@
 
         .doc-nav span.active {
             background-color: var(--accent);
-            color: var(--bg);
+            color: var(--on-accent, var(--bg));
         }
 
         .doc-nav a {
@@ -199,6 +211,12 @@
             overflow-wrap: anywhere;
         }
 
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
         code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.88em;
@@ -229,7 +247,7 @@
         </div>
         <h1>Privacy Policy</h1>
         <p class="meta">
-            Effective Date: November 23, 2026 &middot; Developer: Chris Chui &middot; Contact:
+            Effective Date: December 19, 2026 &middot; Developer: Chris Chui &middot; Contact:
             <a href="mailto:ccplayconsole@gmail.com">ccplayconsole@gmail.com</a>
         </p>
     </header>
@@ -238,11 +256,11 @@
         <div class="summary-card">
             <h2>Privacy at a Glance</h2>
             <p>
-                ReadSilo is a <strong>local-first</strong> read-it-later and knowledge management application for Android, Windows, and macOS.
+                ReadSilo is a <strong>local-first</strong> read-it-later and knowledge management application for Android and Desktop (Windows, macOS, and Linux).
                 We do not require user accounts, we do not operate developer servers to host your library, we do not display advertisements, and we never sell or rent your personal data.
             </p>
             <p style="margin-bottom:0;">
-                Your saved articles, PDFs, highlights, notes, and tags stay on your device unless you explicitly choose to enable optional Google Drive synchronization inside your own private Google account.
+                Your saved articles, PDFs, EPUBs, newsletters, highlights, notes, and tags stay on your device unless you explicitly choose to enable optional Google Drive AppData sync, connect your own WebDAV server, or pair devices over direct local Wi-Fi (LAN Sync).
             </p>
         </div>
 
@@ -250,11 +268,11 @@
             <p class="toc-title">Contents</p>
             <ul>
                 <li><a href="#section-1">1. Data Stored Locally on Your Device</a></li>
-                <li><a href="#section-2">2. Direct Web Fetching &amp; Desktop Services</a></li>
-                <li><a href="#section-3">3. Optional Google Drive AppData Sync</a></li>
-                <li><a href="#section-4">4. Clipboard, Permissions &amp; QR Scanning</a></li>
+                <li><a href="#section-2">2. Direct Web Fetching, Email &amp; On-Device AI</a></li>
+                <li><a href="#section-3">3. Optional Sync (Google Drive, WebDAV &amp; LAN)</a></li>
+                <li><a href="#section-4">4. Clipboard, Permissions, Files &amp; QR Scanning</a></li>
                 <li><a href="#section-5">5. Purchases, Licensing &amp; Cross-Platform Unlock</a></li>
-                <li><a href="#section-6">6. Optional Diagnostics &amp; Remote Configuration</a></li>
+                <li><a href="#section-6">6. Optional Diagnostics, Remote Config &amp; Reports</a></li>
                 <li><a href="#section-7">7. Data Sharing, Retention &amp; Your Rights</a></li>
                 <li><a href="#section-8">8. Children's Privacy</a></li>
                 <li><a href="#section-9">9. Changes, Language &amp; Contact</a></li>
@@ -264,61 +282,75 @@
         <h2 id="section-1">1. Data Stored Locally on Your Device</h2>
         <p>When you use ReadSilo, the following information is created and stored locally on your device:</p>
         <ul>
-            <li><strong>Your Reading Library:</strong> Saved URLs, extracted article HTML and plain text, downloaded images, PDF files, YouTube video metadata and notes, highlights, personal notes, custom tags, reading progress, website source display names, and local content sensitivity flags (such as <code>NSFW</code> indicators).</li>
-            <li><strong>Preferences &amp; Display Settings:</strong> Theme palette, dark mode, language selection, typography preferences, image download policy, sensitive-thumbnail masking preference, and synchronization preferences.</li>
-            <li><strong>Offline AI Voice Models (Optional):</strong> If you download or import optional neural Text-to-Speech (TTS) voice packs (Sherpa-ONNX models), those model files and extracted manifests are stored strictly inside your device's local application directory.</li>
-            <li><strong>Website Session Cookies (Interactive Capture):</strong> If you sign in to a member or paywalled website using ReadSilo's Interactive Capture view to save an article you are authorized to access, that site's session cookies are stored strictly in your device's local WebView/browser cookie storage (and a local list of domain names with active cookies). You can review and clear cookies per domain or clear all cookies at any time in <strong>Settings &rarr; Saved Website Sessions</strong>.</li>
-            <li><strong>Local Entitlement &amp; Auth Records:</strong> On Android, cached purchase status and offline Desktop authorization grant counters are stored using Android Keystore-backed <code>EncryptedSharedPreferences</code>. On Desktop, license records and optional Google Drive OAuth refresh tokens are stored locally using <code>AES-256-GCM</code> encryption derived from local machine parameters.</li>
-            <li><strong>In-Memory Diagnostic Logs:</strong> ReadSilo maintains a temporary in-memory diagnostic log buffer (with URLs and email addresses redacted) to help troubleshoot errors. These logs never leave your device unless you manually tap <strong>Copy Diagnostic Logs</strong> and choose to share them.</li>
+            <li><strong>Your Reading Library:</strong> Saved URLs, extracted article HTML and plain text, downloaded images, PDF files, EPUB eBooks and chapters, RSS/Atom feed subscriptions and items, captured or imported email newsletters (<code>.eml</code>, <code>.mbox</code>, or IMAP), YouTube video URLs, public metadata, transcripts/captions, and timestamped notes (no video or audio files are downloaded), highlights (text, image, video timestamp, and PDF region snapshots), custom tags, saved views, reading progress, website source display names, and local content sensitivity flags (such as <code>NSFW</code> indicators).</li>
+            <li><strong>Preferences &amp; Display Settings:</strong> Theme palette, dark mode, UI scale, language selection, typography and per-script font selections, image download policy, sensitive-thumbnail masking preference, Daily Review goals and reminders, RSS and IMAP polling preferences, Obsidian/Logseq Vault auto-export settings, Markdown export templates, and synchronization preferences.</li>
+            <li><strong>Downloaded Fonts, AI Voices &amp; OCR Packs (Optional):</strong> Downloaded open-source reader fonts, downloaded or user-imported neural Text-to-Speech (TTS) voice packs, and (on Desktop) downloaded offline OCR language packs are stored strictly inside your device's local application directory.</li>
+            <li><strong>Website Session Cookies (Interactive Capture):</strong> If you sign in to a member or paywalled website using ReadSilo's Interactive Capture view to save an article you are authorized to access, that site's session cookies are stored strictly in your device's local WebView/browser cookie storage (along with a local list of active session domain names). You can review and clear cookies per domain or clear all cookies at any time in <strong>Settings &rarr; Saved Website Sessions</strong>.</li>
+            <li><strong>Protected Local Credentials &amp; Entitlement Records:</strong> Cached license/purchase status, offline companion authorization counters, optional Google Drive OAuth tokens, WebDAV credentials, LAN sync pairing credentials, and optional IMAP passwords are stored locally using your operating system's secure storage and strong local encryption.</li>
+            <li><strong>In-Memory Diagnostic Logs:</strong> ReadSilo maintains a temporary in-memory diagnostic log buffer to help troubleshoot app issues. These logs remain solely in local memory and never leave your device unless you explicitly choose to include or copy them (such as via <strong>Send Feedback</strong> or <strong>Report Scrape Issue</strong>).</li>
         </ul>
 
-        <h2 id="section-2">2. Direct Web Fetching &amp; Desktop Services</h2>
+        <h2 id="section-2">2. Direct Web Fetching, Email &amp; On-Device AI</h2>
         <ul>
-            <li><strong>Fetching Web Pages &amp; Media:</strong> When you save a link, your device connects directly to the publisher's server (or YouTube's public oEmbed endpoint <code>youtube.com/oembed</code> and <code>i.ytimg.com</code> thumbnails for YouTube links) to retrieve the content you requested. ReadSilo does not proxy your web requests through developer-owned servers. Any third-party website you fetch is governed by that website's own privacy policy.</li>
-            <li><strong>Desktop Local Browser Clipper:</strong> On Windows and macOS, ReadSilo runs a local loopback HTTP server strictly bound to <code>127.0.0.1:47832</code> so an optional browser extension can send pages directly into your local ReadSilo app. It rejects ordinary web origins and does not expose any data outside your computer.</li>
-            <li><strong>Desktop Chromium Runtime:</strong> On Desktop, ReadSilo uses the Chromium Embedded Framework (<code>KCEF</code>) to render saved articles offline. On first launch or runtime update, the desktop app downloads the required KCEF runtime bundle directly from GitHub Releases into your local application directory.</li>
-            <li><strong>Article Extractor Script Updates:</strong> ReadSilo may periodically check a static update manifest over HTTPS to download SHA-256-verified updates to its local article extraction script (<code>defuddle.js</code>). No personal data, reading history, or saved URLs are sent during this check.</li>
-            <li><strong>Offline AI Voice Model Catalog &amp; Packs:</strong> If you open or download optional AI read-aloud voice packs, ReadSilo fetches a static public catalog (<code>catalog.json</code>) and SHA-256-verified model <code>.zip</code> archives directly over HTTPS from GitHub Releases (<code>github.com/jarvis1801/readsilo-tts-models</code>). All Text-to-Speech synthesis—whether using your device's built-in system voice or downloaded Sherpa-ONNX neural models—runs <strong>100% locally on your device</strong>; your article text is never sent to external TTS servers.</li>
+            <li><strong>Fetching Web Pages, Feeds &amp; Media:</strong> When you save a link or refresh RSS/Atom feeds, your device connects directly to the publisher's or feed's server. For supported public links, ReadSilo connects directly to YouTube public endpoints (<code>youtube.com/oembed</code>, <code>i.ytimg.com</code>, and YouTube metadata/caption endpoints) or Bluesky's public API (<code>public.api.bsky.app</code>). ReadSilo never downloads, caches, or stores YouTube video or audio streams; video playback uses the official YouTube embedded player. ReadSilo does not proxy your web requests through developer-owned servers. Any third-party website you fetch is governed by that website's own privacy policy.</li>
+            <li><strong>Optional IMAP Newsletter Auto-Fetch:</strong> If you configure IMAP newsletter syncing, ReadSilo connects directly from your device over an encrypted connection (TLS/STARTTLS) to your chosen mail server in read-only folder mode to import newsletters locally. Your email credentials and messages are never sent to ReadSilo servers.</li>
+            <li><strong>Desktop Local Browser Clipper:</strong> On Desktop, ReadSilo may run a loopback-only local HTTP service restricted to your own computer so an optional browser extension can send pages into your local ReadSilo library. It rejects ordinary web origins and does not expose data outside your device.</li>
+            <li><strong>Desktop Chromium Runtime:</strong> On Desktop, ReadSilo uses the Chromium Embedded Framework (<code>KCEF</code>) to render saved articles offline. When not bundled with the application runtime, Desktop downloads the required KCEF runtime bundle directly from GitHub Releases into your local application directory.</li>
+            <li><strong>Article Extractor &amp; Font Catalog Updates:</strong> When enabled, ReadSilo may check static manifests over HTTPS to download integrity-verified updates for its local article extractor scripts and optional open-source reading fonts (<code>github.com/jarvis1801</code>). No personal data, reading history, or saved URLs are sent during these checks.</li>
+            <li><strong>On-Device AI Text-to-Speech (TTS):</strong> If you open or download optional AI read-aloud voice packs, ReadSilo fetches a static catalog and integrity-verified <code>.zip</code> archives directly over HTTPS from GitHub Releases (<code>github.com/jarvis1801/readsilo-tts-models</code>). All speech synthesis—whether using your device's offline system voice or Sherpa-ONNX neural models—runs <strong>100% locally on your device</strong>; your article text is never sent to external TTS servers. (If you configure your operating system's own TTS engine to use a vendor cloud voice, that service is governed by your OS vendor.)</li>
+            <li><strong>On-Device Optical Character Recognition (OCR):</strong> OCR text extraction runs <strong>100% locally on your device</strong> (Google ML Kit on Android; Tesseract on Desktop, with optional language packs downloaded directly over HTTPS from <code>github.com/tesseract-ocr/tessdata_fast</code>). Images and PDFs are never uploaded to external OCR servers.</li>
         </ul>
 
-        <h2 id="section-3">3. Optional Google Drive AppData Sync</h2>
-        <p>Google Drive synchronization is completely optional and disabled by default. If you choose to connect Google Drive:</p>
+        <h2 id="section-3">3. Optional Sync (Google Drive, WebDAV &amp; LAN)</h2>
+        <p>All cross-device synchronization options are completely optional and disabled by default:</p>
+        <h3>3.1 Google Drive AppData Sync</h3>
         <ul>
             <li><strong>Limited Scope:</strong> ReadSilo requests only the <code>https://www.googleapis.com/auth/drive.appdata</code> scope. This grants access strictly to a hidden, application-specific folder (<code>appDataFolder</code>) inside your personal Google Drive. ReadSilo cannot view, modify, or delete your personal Drive files, folders, or documents.</li>
-            <li><strong>Synced Data:</strong> Synced files consist of your article metadata, content sensitivity flags, HTML content, packaged article images, tags, website source names, highlights, notes, and a cryptographically signed Pro entitlement marker (<code>pro_entitlement.json</code> containing your normalized Google account email address). Your email address is also stored locally in app preferences to display your connected sync account.</li>
-            <li><strong>OAuth Handling:</strong> On Android, sign-in uses Google Play Services Identity Authorization. On Desktop, sign-in uses Google OAuth 2.0 Authorization Code flow with PKCE via a temporary local loopback listener (<code>127.0.0.1</code>).</li>
-            <li><strong>Control &amp; Removal:</strong> You may disconnect Google Drive sync or delete all ReadSilo cloud sync files from your Google Drive <code>appDataFolder</code> at any time under <strong>Settings &rarr; Cloud Sync</strong>.</li>
+            <li><strong>Synced Data:</strong> Synced files consist of your article metadata, content sensitivity flags, HTML content, packaged article images, EPUB books, video transcripts, tags, saved views, website source display names, highlights, notes, and a signed Pro entitlement record (containing your normalized Google account email address and/or linked license grant). Your email address is also stored locally to display your connected sync account.</li>
+            <li><strong>OAuth Handling:</strong> On Android, sign-in uses Google Play Services Identity Authorization. On Desktop, sign-in uses Google OAuth 2.0 Authorization Code flow with PKCE via a temporary local loopback callback.</li>
+            <li><strong>Control &amp; Removal:</strong> You may disconnect Google Drive sync or delete all ReadSilo cloud sync files from your Google Drive <code>appDataFolder</code> at any time under <strong>Settings &rarr; Sync</strong>.</li>
+        </ul>
+        <h3>3.2 WebDAV Sync (Nextcloud, Synology NAS &amp; Self-Hosted)</h3>
+        <ul>
+            <li><strong>Direct Server Connection:</strong> If you enable WebDAV sync, ReadSilo connects directly from your device to the WebDAV server URL you configure using your encrypted local credentials. HTTPS is required for public servers, with optional certificate pinning for self-signed NAS certificates.</li>
+            <li><strong>Zero Developer Access:</strong> ReadSilo developers never receive or have access to your WebDAV server URL, credentials, or synced files.</li>
+        </ul>
+        <h3>3.3 LAN Direct Sync (Local Wi-Fi Peer-to-Peer)</h3>
+        <ul>
+            <li><strong>Local Network Only:</strong> LAN Direct Sync synchronizes your library directly between your Android and Desktop ReadSilo apps on the same local Wi-Fi network without any cloud server or Google account.</li>
+            <li><strong>Local Discovery &amp; Pairing:</strong> Devices discover each other on your local network and communicate over an encrypted peer-to-peer connection verified via QR/PIN pairing and device certificate pinning. Only your local device name/model, an app-generated device identifier, and your synced library data travel over your local Wi-Fi network.</li>
         </ul>
 
-        <h2 id="section-4">4. Clipboard, Permissions &amp; QR Scanning</h2>
+        <h2 id="section-4">4. Clipboard, Permissions, Files &amp; QR Scanning</h2>
         <ul>
             <li><strong>Clipboard Quick-Save Detection:</strong> On Android 12 and newer, ReadSilo checks only clipboard metadata (MIME type, timestamp, and Android's on-device URL classification score) without reading your clipboard text. ReadSilo reads the clipboard URL only if you tap to save the detected link (or on Desktop and older OS versions, inspects clipboard text locally solely to check for an <code>http://</code> or <code>https://</code> link). Clipboard contents are never transmitted to developer servers.</li>
-            <li><strong>Android Permissions:</strong> ReadSilo requests only the permissions required for offline saving and background read-aloud playback: <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (for fetching saved links, optional sync, and downloads), and <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>POST_NOTIFICATIONS</code>, and <code>WAKE_LOCK</code> (for uninterrupted background Text-to-Speech playback and media notification controls). ReadSilo does <strong>not</strong> request location, contacts, microphone, or <code>CAMERA</code> permissions.</li>
-            <li><strong>Camera-Free QR Scanning:</strong> When authorizing a Desktop companion via QR code on Android, ReadSilo delegates scanning to Google Play Services Code Scanner (<code>barcode_ui</code>), which returns only the scanned challenge payload without requiring camera permission in ReadSilo.</li>
-            <li><strong>File Access:</strong> Importing bookmarks or exporting/backing up files uses your operating system's native file picker so ReadSilo accesses only the specific files or folders you select.</li>
+            <li><strong>Android Permissions:</strong> ReadSilo requests only the permissions required for its features: <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (for fetching saved links, RSS feeds, optional IMAP, optional sync, and optional downloads); <code>ACCESS_LOCAL_NETWORK</code> (on Android 17+, requested only when using LAN Direct Sync or connecting to a local-network WebDAV server); and <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>POST_NOTIFICATIONS</code>, and <code>WAKE_LOCK</code> (for uninterrupted background Text-to-Speech playback, media controls, and optional Daily Review reminder notifications). ReadSilo does <strong>not</strong> request location, contacts, microphone, or <code>CAMERA</code> permissions.</li>
+            <li><strong>Camera-Free QR Scanning &amp; Photo OCR:</strong> QR scanning (for companion unlock, cross-device linking, and LAN sync pairing) is delegated to Google Play Services Code Scanner (<code>barcode_ui</code>), which returns only the scanned payload without requiring <code>CAMERA</code> permission in ReadSilo. Capturing a photo for OCR on Android invokes your device's built-in camera app via system intent without requesting <code>CAMERA</code> permission.</li>
+            <li><strong>File &amp; Persistent Folder Access:</strong> Importing files or exporting/backing up uses your operating system's native file picker so ReadSilo accesses only the specific files or folders you select. If you enable <strong>Obsidian / Logseq Auto-Export</strong>, ReadSilo uses your OS persistent folder grant to write incremental Markdown files strictly inside your chosen subfolder.</li>
         </ul>
 
         <h2 id="section-5">5. Purchases, Licensing &amp; Cross-Platform Unlock</h2>
         <ul>
             <li><strong>Google Play Billing (Android):</strong> In-app purchases for ReadSilo Pro are processed securely by Google Play. We do not collect, process, or store your payment card or billing details. Google's processing is governed by the Google Privacy Policy (<code>https://policies.google.com/privacy</code>).</li>
-            <li><strong>Desktop Companion Unlock:</strong> Android Pro users may unlock ReadSilo Pro on Windows/macOS either automatically via signed Google Drive entitlement or offline via QR challenge/PIN. For offline QR challenges, Desktop generates a temporary challenge code and a non-reversible truncated SHA-256 hash derived locally from OS/user environment properties as a device fingerprint, which is verified locally without contacting any server.</li>
-            <li><strong>Desktop Standalone Web Licenses:</strong> If you activate a standalone Desktop license key, ReadSilo communicates directly with our merchant-of-record licensing provider—<strong>Polar</strong> (<code>https://api.polar.sh</code>, privacy policy at <code>https://polar.sh/legal/privacy</code>) or <strong>Lemon Squeezy</strong> (<code>https://api.lemonsqueezy.com</code>, privacy policy at <code>https://www.lemonsqueezy.com/privacy</code>)—during activation and periodic revalidation (approximately every 7 days). Only your license key, activation identifier, and a workstation label (<code>ReadSilo (&lt;OS&gt; - &lt;hostname&gt;)</code>) are transmitted for license verification.</li>
+            <li><strong>Desktop Companion Unlock:</strong> Android Pro users may unlock ReadSilo Pro on Windows, macOS, and Linux either automatically via signed Google Drive entitlement or offline via QR challenge/PIN (subject to a limit of 5 offline Desktop authorizations per Android device). Offline QR authorization uses a temporary pairing code and a non-reversible local device identifier generated on-device and verified locally without contacting any server.</li>
+            <li><strong>Cross-Platform Web Licenses (Polar / Lemon Squeezy):</strong> If you activate a standalone web license key (on Desktop or via cross-platform linking on Android), ReadSilo communicates directly with our merchant-of-record licensing provider—<strong>Polar</strong> (<code>https://api.polar.sh</code>, privacy policy at <code>https://polar.sh/legal/privacy</code>) or <strong>Lemon Squeezy</strong> (<code>https://api.lemonsqueezy.com</code>, privacy policy at <code>https://www.lemonsqueezy.com/privacy</code>)—during activation, deactivation, and periodic revalidation (approximately every 7 days). Only your license key, activation identifier, and a device label (such as <code>ReadSilo (&lt;OS&gt; - &lt;hostname or device model&gt;)</code>) are transmitted for license verification.</li>
         </ul>
 
-        <h2 id="section-6">6. Optional Diagnostics &amp; Remote Configuration</h2>
+        <h2 id="section-6">6. Optional Diagnostics, Remote Config &amp; Reports</h2>
         <p>To keep ReadSilo reliable while respecting your privacy:</p>
         <ul>
-            <li><strong>Android Telemetry (Firebase):</strong> The Android app integrates Google Firebase Analytics, Firebase Crashlytics, and Firebase Remote Config (used to fetch non-personal app settings such as free-tier item limits).</li>
-            <li><strong>Strict Content &amp; PII Exclusion:</strong> ReadSilo enforces a strict allowlist of coarse technical event parameters (such as feature usage counts, content type, theme, language, or generic error categories). Saved URLs, article titles, article bodies, highlights, personal notes, search queries, filenames, and email addresses are explicitly blocked or redacted and are <strong>never</strong> collected by Analytics or Crashlytics.</li>
-            <li><strong>Desktop Telemetry:</strong> The Windows and macOS versions of ReadSilo do not transmit analytics or crash reports to Firebase or any remote telemetry server.</li>
-            <li><strong>Opt-Out Control:</strong> You can disable <strong>Anonymous Crash &amp; Usage Diagnostics</strong> at any time in <strong>Settings &rarr; Privacy, Terms &amp; Diagnostics</strong>. Turning this off disables Firebase Analytics and Crashlytics collection.</li>
+            <li><strong>Android Telemetry (Firebase):</strong> The Android app integrates Google Firebase Analytics, Firebase Crashlytics, and Firebase Remote Config (used to fetch non-personal app settings such as free-tier item limits and extractor update toggles). Analytics and Crashlytics collection is deferred at startup until your preference is loaded.</li>
+            <li><strong>Strict Content &amp; PII Exclusion:</strong> ReadSilo enforces a strict allowlist of coarse technical event parameters and sanitization rules. Saved URLs, article titles, article bodies, highlights, personal notes, search queries, filenames, local paths, credentials, and email addresses are explicitly blocked or redacted and are <strong>never</strong> collected by Analytics or Crashlytics.</li>
+            <li><strong>Desktop Telemetry:</strong> The Desktop versions of ReadSilo do not transmit analytics or crash reports to Firebase or any remote telemetry server (startup crash traces are saved solely to a local log file on your computer).</li>
+            <li><strong>Opt-Out Control:</strong> You can disable <strong>Anonymous Crash &amp; Usage Diagnostics</strong> at any time in <strong>Settings &rarr; Privacy, Terms &amp; Diagnostics</strong>.</li>
+            <li><strong>User-Initiated Feedback &amp; Scrape Reports:</strong> When you tap <strong>Send Feedback</strong> or <strong>Report Scrape Issue</strong>, ReadSilo prepares an email draft (<code>mailto:ccplayconsole@gmail.com</code>) or clipboard text only at your explicit action. Including recent diagnostic logs (or including the failing page URL in a scrape report) is strictly optional via checkboxes you control before sending.</li>
         </ul>
 
         <h2 id="section-7">7. Data Sharing, Retention &amp; Your Rights</h2>
-        <p>We do not sell personal data or share your reading library with advertisers or data brokers. Third-party service providers receive data only when required for features you invoke (Google Play for Android purchases, Google Drive API if you enable sync, Firebase on Android unless opted out, and Polar or Lemon Squeezy if you activate a Desktop license key).</p>
+        <p>We do not sell personal data or share your reading library with advertisers or data brokers. Third-party service providers receive data only when required for features you invoke (Google Play for Android purchases, Google Drive API if you enable Drive sync, your configured WebDAV or IMAP servers if you enable those integrations, Firebase on Android unless opted out, and Polar or Lemon Squeezy if you activate a web license key).</p>
         <ul>
-            <li><strong>Retention:</strong> Local data stays on your device until you delete items, clear cookies/cache, or uninstall ReadSilo. Synced Drive data stays in your personal Google Drive until you delete it via Settings or your Google account.</li>
-            <li><strong>Your Rights (including HK PDPO, GDPR, and CCPA):</strong> You have full control to access, edit, export (via CSV, Netscape HTML, Markdown, or full ZIP backup), and delete your data directly within the app. If you have questions or privacy requests, please email us at <a href="mailto:ccplayconsole@gmail.com">ccplayconsole@gmail.com</a>.</li>
+            <li><strong>Retention:</strong> Local data stays on your device until you delete items, clear cookies/cache, or uninstall ReadSilo. Synced Drive data stays in your personal Google Drive until you delete it via Settings or your Google account; WebDAV data stays on your own server under your control.</li>
+            <li><strong>Your Rights (including HK PDPO, GDPR, and CCPA):</strong> You have full control to access, edit, export (via CSV, Netscape HTML, Markdown, OPML, or full <code>.zip</code> backup), and delete your data directly within the app. If you have questions or privacy requests, please email us at <a href="mailto:ccplayconsole@gmail.com">ccplayconsole@gmail.com</a>.</li>
         </ul>
 
         <h2 id="section-8">8. Children's Privacy</h2>
@@ -331,7 +363,7 @@
             We may update this Privacy Policy from time to time to reflect app improvements or legal requirements. Any updates will be indicated by a revised Effective Date at the top of this page.
         </p>
         <p>
-            English is the primary language of this Privacy Policy. Any localized translations in the app are provided for convenience; in the event of any inconsistency, the English version prevails.
+            English is the primary language of this Privacy Policy. Any localized app translations may be assisted by artificial intelligence (AI) and are provided solely for convenience; they may contain inaccuracies, and in the event of any inconsistency, the English version prevails.
         </p>
         <p>
             <strong>Developer:</strong> Chris Chui<br />
