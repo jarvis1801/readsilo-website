@@ -7,56 +7,56 @@
   "assets": [
     {
       "name": "com.jarvis.readsilo-v3-1.0.1-release-linux-aarch64.AppImage",
-      "size": 134183432,
-      "sha256": "f251ec4ffc7b708f1fbd8b86e89b19763ab01da8368f3889dfe20a80c01643ec",
+      "size": 134334984,
+      "sha256": "850638a6b69693d912a76a6c278c3626e688c944b948ffe998146779df7a45ad",
       "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-linux-aarch64.AppImage"
     },
     {
       "name": "com.jarvis.readsilo-v3-1.0.1-release-linux-arm64.deb",
-      "size": 124024846,
-      "sha256": "16f65378f215fcaa5b1a9d27fc72911ea0d279db918a29d956e7a2f0e975fbcf",
+      "size": 124170872,
+      "sha256": "c7050504ed8290842aa0ccaf22f29d7f48ceb324644ab060714fcc39cea7d3fa",
       "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-linux-arm64.deb"
     },
     {
       "name": "com.jarvis.readsilo-v3-1.0.1-release-linux-x64.deb",
-      "size": 121288432,
-      "sha256": "8c14fb797d411aaedb11a7846aae4d380202337d8f9dd1ddc8cc56c0b9f7bd9d",
+      "size": 121466066,
+      "sha256": "e4a0331bd7915a0616be256eea01b0fb358a81cf8ae0f25961a3f5ff0b2834fd",
       "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-linux-x64.deb"
     },
     {
       "name": "com.jarvis.readsilo-v3-1.0.1-release-linux-x86_64.AppImage",
-      "size": 131385848,
-      "sha256": "c50f03ddc37e00613fbe1bb4eca1519e15887d21810511fe9026774e9088646f",
+      "size": 131541496,
+      "sha256": "94fa8c10e03d6619fd2e6b6e40c2e2845dea4a8341ea0f4c4a436e3dff85575f",
       "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-linux-x86_64.AppImage"
     },
     {
       "name": "com.jarvis.readsilo-v3-1.0.1-release-macos-arm64.dmg",
-      "size": 135905092,
-      "sha256": "0cbe4f0567a2f05e7d561faa83d408ca2b7b712e9b25580dca4f584b0a21ad0d",
+      "size": 136055977,
+      "sha256": "6143c9d25a30ff4c0a728e09a9a35242fb4d049448de2baa3d9ffebffd498dab",
       "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-macos-arm64.dmg"
     },
     {
       "name": "com.jarvis.readsilo-v3-1.0.1-release-windows-arm64-portable.zip",
-      "size": 127029980,
-      "sha256": "af1982320f35bbe984002c1a091df21775f25c0e3ba50264e27cd03e525f7686",
+      "size": 127186990,
+      "sha256": "21495ecf7d334d3b2092ae96050bda2ab40ad298b48899b8e6194b4dddbd371c",
       "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-windows-arm64-portable.zip"
     },
     {
       "name": "com.jarvis.readsilo-v3-1.0.1-release-windows-arm64.msi",
-      "size": 128061127,
-      "sha256": "34449acc7741901376345c439ef24c12aa0733b9867b019339503bd01fa0d98f",
+      "size": 128216776,
+      "sha256": "ba7f3039c9281af54c4c109167b96a1956afafdbd36d9f92c330f9b5d8048141",
       "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-windows-arm64.msi"
     },
     {
       "name": "com.jarvis.readsilo-v3-1.0.1-release-windows-x64-portable.zip",
-      "size": 130178585,
-      "sha256": "f8a43d67e29be0b0f54335123b4f060791aba0635be9cc83ddf3a9f0d79fc3ca",
+      "size": 130335567,
+      "sha256": "aa2ff45c2516aa9140f8df0d947fb0280cf75805d606c9d645b249d807be1dae",
       "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-windows-x64-portable.zip"
     },
     {
       "name": "com.jarvis.readsilo-v3-1.0.1-release-windows-x64.msi",
-      "size": 131191360,
-      "sha256": "6206b56914ef5f72957d33d79183c649a76100fc30f8c85217dfd5b32fd66b33",
+      "size": 131347008,
+      "sha256": "eb43fea59628bc38bba20b73f564eb30ff6a764d76290408342b775a8f89e3e8",
       "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-windows-x64.msi"
     }
   ]
