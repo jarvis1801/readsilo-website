@@ -1,63 +1,63 @@
 {
-  "version": "1.0.1",
-  "versionCode": "3",
-  "tag": "v1.0.1",
+  "version": "1.1.0",
+  "versionCode": "4",
+  "tag": "v1.1.0",
   "prerelease": false,
-  "releaseUrl": "https://github.com/jarvis1801/readsilo-website/releases/tag/v1.0.1",
+  "releaseUrl": "https://github.com/jarvis1801/readsilo-website/releases/tag/v1.1.0",
   "assets": [
     {
-      "name": "com.jarvis.readsilo-v3-1.0.1-release-linux-aarch64.AppImage",
-      "size": 134334984,
-      "sha256": "850638a6b69693d912a76a6c278c3626e688c944b948ffe998146779df7a45ad",
-      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-linux-aarch64.AppImage"
+      "name": "com.jarvis.readsilo-v4-1.1.0-release-linux-aarch64.AppImage",
+      "size": 134580744,
+      "sha256": "1eaf5a87eb77bac7bb96505b03aa26174d20e5617350a5a033f5ea677f81a95b",
+      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.1.0/com.jarvis.readsilo-v4-1.1.0-release-linux-aarch64.AppImage"
     },
     {
-      "name": "com.jarvis.readsilo-v3-1.0.1-release-linux-arm64.deb",
-      "size": 124170872,
-      "sha256": "c7050504ed8290842aa0ccaf22f29d7f48ceb324644ab060714fcc39cea7d3fa",
-      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-linux-arm64.deb"
+      "name": "com.jarvis.readsilo-v4-1.1.0-release-linux-arm64.deb",
+      "size": 124419158,
+      "sha256": "d4828cabae45ad0957542d2b9c3f5969ad83f21c1544b19a4578f5b21cb09c92",
+      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.1.0/com.jarvis.readsilo-v4-1.1.0-release-linux-arm64.deb"
     },
     {
-      "name": "com.jarvis.readsilo-v3-1.0.1-release-linux-x64.deb",
-      "size": 121466066,
-      "sha256": "e4a0331bd7915a0616be256eea01b0fb358a81cf8ae0f25961a3f5ff0b2834fd",
-      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-linux-x64.deb"
+      "name": "com.jarvis.readsilo-v4-1.1.0-release-linux-x64.deb",
+      "size": 121691668,
+      "sha256": "fe63a96ffcd33d4fbd3e29ac3952140d53a644925760d813770242511c4b7015",
+      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.1.0/com.jarvis.readsilo-v4-1.1.0-release-linux-x64.deb"
     },
     {
-      "name": "com.jarvis.readsilo-v3-1.0.1-release-linux-x86_64.AppImage",
-      "size": 131541496,
-      "sha256": "94fa8c10e03d6619fd2e6b6e40c2e2845dea4a8341ea0f4c4a436e3dff85575f",
-      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-linux-x86_64.AppImage"
+      "name": "com.jarvis.readsilo-v4-1.1.0-release-linux-x86_64.AppImage",
+      "size": 131787256,
+      "sha256": "cab43709c77d6adc0f02c9d16e8429179bdd5131523b423aba26f81b6ef7b6d2",
+      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.1.0/com.jarvis.readsilo-v4-1.1.0-release-linux-x86_64.AppImage"
     },
     {
-      "name": "com.jarvis.readsilo-v3-1.0.1-release-macos-arm64.dmg",
-      "size": 136055977,
-      "sha256": "6143c9d25a30ff4c0a728e09a9a35242fb4d049448de2baa3d9ffebffd498dab",
-      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-macos-arm64.dmg"
+      "name": "com.jarvis.readsilo-v4-1.1.0-release-macos-arm64.dmg",
+      "size": 136373413,
+      "sha256": "cb6a03a2546cd59e02312917e21c27af170ddef9e792b151f3fed0f730a9759b",
+      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.1.0/com.jarvis.readsilo-v4-1.1.0-release-macos-arm64.dmg"
     },
     {
-      "name": "com.jarvis.readsilo-v3-1.0.1-release-windows-arm64-portable.zip",
-      "size": 127186990,
-      "sha256": "21495ecf7d334d3b2092ae96050bda2ab40ad298b48899b8e6194b4dddbd371c",
-      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-windows-arm64-portable.zip"
+      "name": "com.jarvis.readsilo-v4-1.1.0-release-windows-arm64-portable.zip",
+      "size": 127437054,
+      "sha256": "3439d7523ffa75d012a2f5ab9f3fe91d2d4289ec0e11890c6a208abb0fa05e83",
+      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.1.0/com.jarvis.readsilo-v4-1.1.0-release-windows-arm64-portable.zip"
     },
     {
-      "name": "com.jarvis.readsilo-v3-1.0.1-release-windows-arm64.msi",
-      "size": 128216776,
-      "sha256": "ba7f3039c9281af54c4c109167b96a1956afafdbd36d9f92c330f9b5d8048141",
-      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-windows-arm64.msi"
+      "name": "com.jarvis.readsilo-v4-1.1.0-release-windows-arm64.msi",
+      "size": 128462529,
+      "sha256": "36db7e843924e57a92d26f1f0e57895bf1079f0bcb1816d90e21af6ef0970dd7",
+      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.1.0/com.jarvis.readsilo-v4-1.1.0-release-windows-arm64.msi"
     },
     {
-      "name": "com.jarvis.readsilo-v3-1.0.1-release-windows-x64-portable.zip",
-      "size": 130335567,
-      "sha256": "aa2ff45c2516aa9140f8df0d947fb0280cf75805d606c9d645b249d807be1dae",
-      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-windows-x64-portable.zip"
+      "name": "com.jarvis.readsilo-v4-1.1.0-release-windows-x64-portable.zip",
+      "size": 130585672,
+      "sha256": "184e228e17358638a7bd021f81ac2d9bab23003e637948fcb58d1aa91dd9516d",
+      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.1.0/com.jarvis.readsilo-v4-1.1.0-release-windows-x64-portable.zip"
     },
     {
-      "name": "com.jarvis.readsilo-v3-1.0.1-release-windows-x64.msi",
-      "size": 131347008,
-      "sha256": "eb43fea59628bc38bba20b73f564eb30ff6a764d76290408342b775a8f89e3e8",
-      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.0.1/com.jarvis.readsilo-v3-1.0.1-release-windows-x64.msi"
+      "name": "com.jarvis.readsilo-v4-1.1.0-release-windows-x64.msi",
+      "size": 131588672,
+      "sha256": "743e3e96ad904177f68fe8041b97d121ec8c82b7d3d21f191f682e35e5bd1a98",
+      "url": "https://github.com/jarvis1801/readsilo-website/releases/download/v1.1.0/com.jarvis.readsilo-v4-1.1.0-release-windows-x64.msi"
     }
   ]
 }
